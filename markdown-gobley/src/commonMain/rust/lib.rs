@@ -1,7 +1,28 @@
-/// This exports this Rust function to the Kotlin side.
+use markdown::Constructs;
+
+#[derive(Debug, thiserror::Error, uniffi::Error)]
+pub enum MarkdownError {
+    #[error("Failed to parse markdown input")]
+    ParseError,
+    #[error("Failed to serialize AST to JSON")]
+    SerializeError,
+}
+
 #[uniffi::export]
-fn add(lhs: i32, rhs: i32) -> i32 {
-    lhs + rhs
+fn markdown_core_parse_to_mdast_json(input: String) -> Result<String, MarkdownError> {
+    use markdown::to_mdast;
+
+    let mut options = markdown::ParseOptions::default();
+    options.constructs = Constructs {
+        math_flow: true,
+        math_text: true,
+        ..Constructs::gfm()
+    };
+
+    let options = &options;
+    let mdast = to_mdast(&input, options).map_err(|_| MarkdownError::ParseError)?;
+    let json = serde_json::to_string(&mdast).map_err(|_| MarkdownError::SerializeError)?;
+    Ok(json)
 }
 
 /// This exports this Rust type to the Kotlin side.
@@ -24,5 +45,4 @@ impl Greeter {
     }
 }
 
-// This generates extra Rust code required by UniFFI.
 uniffi::setup_scaffolding!();

@@ -24,6 +24,12 @@ kotlin {
         }
     }
 
+    sourceSets {
+        commonMain {
+            kotlin.srcDir("build/generated/uniffi/commonMain/kotlin")
+        }
+    }
+
 //    iosX64()
 //    iosArm64()
 //    iosSimulatorArm64()
@@ -34,4 +40,9 @@ cargo {
         // Build Rust library only for the host platform
         embedRustLibrary = (GobleyHost.current.rustTarget == rustTarget)
     }
+}
+
+android {
+    compileSdk = 35
+    namespace = "adma.lib.markdown"
 }
