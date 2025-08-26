@@ -9,6 +9,8 @@ kotlin = "2.1.20"
 coil3 = "3.1.0"
 composeMultiplatform = "1.8.0-rc01"
 composeHotReload = "1.0.0-alpha08"
+kotlinxSerialization = "1.9.0"
+
 
 [libraries]
 coil = { module = "io.coil-kt.coil3:coil", version.ref = "coil3" }
@@ -16,6 +18,7 @@ coil-core = { module = "io.coil-kt.coil3:coil-core", version.ref = "coil3" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil3" }
 coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil3" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil3" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
 [plugins]
 # android
